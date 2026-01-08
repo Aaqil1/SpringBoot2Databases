@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: springboot-2-databases
+  flyway:
+    enabled: false
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+app:
+  datasource:
+    primary:
+      url: jdbc:h2:mem:primarydb;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+      username: app
+      password: app
+      hikari:
+        pool-name: primary-pool
+        maximum-pool-size: 10
+    secondary:
+      url: jdbc:h2:mem:secondarydb;MODE=MySQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+      username: app
+      password: app
+      hikari:
+        pool-name: secondary-pool
+        maximum-pool-size: 10
+
+logging:
+  level:
+org.hibernate.SQL: info
